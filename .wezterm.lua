@@ -10,8 +10,16 @@ local config = wezterm.config_builder()
 config.initial_cols = 120
 config.initial_rows = 28
 config.window_background_opacity = 0.80
--- or, changing the font size and color scheme.
+
+-- Font size - base size that works on 1440p
 config.font_size = 10
+
+-- Enable Wayland for native scaling support
+config.enable_wayland = true
+
+-- Let WezTerm detect DPI automatically for proper Wayland scaling
+config.dpi = nil
+
 config.color_scheme = "catppuccin-macchiato"
 
 -- Finally, return the configuration to wezterm:
