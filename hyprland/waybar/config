@@ -197,12 +197,12 @@
     },
 
 "custom/spotify": {
-    "exec": "~/.config/waybar/mediaplayer.py --player spotify",
+    "exec": "~/.config/waybar/mediaplayer.py --player chromium",
     "format": "{}  ",
     "return-type": "json",
-    "on-click": "playerctl -p spotify play-pause",
-    "on-scroll-up": "playerctl -p spotify next",
-    "on-scroll-down": "playerctl -p spotify previous"
+    "on-click": "playerctl -p chromium play-pause",
+    "on-scroll-up": "playerctl -p chromium next",
+    "on-scroll-down": "playerctl -p chromium previous"
 },
 
     "custom/media": {

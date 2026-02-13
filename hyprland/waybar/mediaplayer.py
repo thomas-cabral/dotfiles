@@ -59,6 +59,23 @@ def on_player_vanished(manager, player):
     sys.stdout.flush()
 
 
+last_track_info = {}
+
+def poll_metadata(manager):
+    for player in manager.props.players:
+        key = player.props.player_name
+        try:
+            artist = player.get_artist() or ''
+            title = player.get_title() or ''
+            status = player.props.status or ''
+            current = f'{artist}-{title}-{status}'
+            if last_track_info.get(key) != current:
+                last_track_info[key] = current
+                on_metadata(player, player.props.metadata, manager)
+        except Exception:
+            pass
+    return True
+
 def init_player(manager, name):
     logger.debug('Initialize player: {player}'.format(player=name.name))
     player = Playerctl.Player.new_from_name(name)
@@ -110,6 +127,8 @@ def main():
 
     signal.signal(signal.SIGINT, signal_handler)
     signal.signal(signal.SIGTERM, signal_handler)
+
+    GLib.timeout_add_seconds(2, poll_metadata, manager)
 
     for player in manager.props.player_names:
         if arguments.player is not None and arguments.player != player.name:
