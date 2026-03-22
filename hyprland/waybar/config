@@ -152,7 +152,7 @@
     "custom/ccusage": {
         "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh",
         "return-type": "json",
-        "interval": 60,
+        "interval": 180,
         "format": "💰 {}",
         "tooltip": true
     },
@@ -198,7 +198,7 @@
 
 "custom/spotify": {
     "exec": "~/.config/waybar/mediaplayer.py --player chromium",
-    "format": "{}  ",
+    "format": "{}  ",
     "return-type": "json",
     "on-click": "playerctl -p chromium play-pause",
     "on-scroll-up": "playerctl -p chromium next",

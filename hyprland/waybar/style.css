@@ -329,8 +329,16 @@ label:focus {
 }
 /* CC Usage Module */
 #custom-ccusage {
-    color: #a3d4ff;
     background-color: #111827;
     padding: 6px;
     border-radius: 10px;
+}
+#custom-ccusage.ccusage-low {
+    color: #a6e3a1;
+}
+#custom-ccusage.ccusage-med {
+    color: #f9e2af;
+}
+#custom-ccusage.ccusage-high {
+    color: #f38ba8;
 }
