@@ -16,30 +16,22 @@
     "spacing": 5, // Gaps between modules (4px)
 
     "modules-left": [
-        //"custom/rofi",
         "hyprland/workspaces",
-        //"hyprland/submap",
-        "temperature",
-        //"idle_inhibitor",
-        //"mpd"
-        "custom/spotify"
+        "custom/spotify",
+        "custom/ccusage"
     ],
     "modules-center": [
-        //"hyprland/window"
         "clock#date",
         "custom/weather"
-        //"custom/gammastep"
     ],
     "modules-right": [
-        "backlight",
+        "custom/kernel",
+        "custom/systemd",
         "custom/storage",
-        "custom/ccusage",
-        "memory",
-        "cpu",
+        "custom/sparkline",
         "custom/gpu",
-        "battery",
-        //"pulseaudio",
         "wireplumber",
+        "custom/tailscale",
         "custom/screenshot_t",
         "tray",
         "custom/power"
@@ -180,10 +172,9 @@
         "format-alt": "{alt}: {}",
         "format-alt-click": "click-right",
         "interval": 3600,
-        "exec": "curl -s 'https://wttr.in/?format=1'",
-        //"return-type": "json",
-        //"exec": "~/.config/waybar/modules/weather.sh",
-        "exec-if": "ping wttr.in -c1"
+        "return-type": "json",
+        "exec": "wttrbar --fahrenheit --mph --nerd --hide-conditions --ampm --location 'Inverness,FL'",
+        "tooltip": true
     },
     "custom/pacman": {
         "format": "<big>􏆲</big>  {}",
@@ -392,5 +383,53 @@
     "tray": {
         "icon-size": 15,
         "spacing": 5
+    },
+
+    "custom/kernel": {
+        "exec": "$HOME/.config/waybar/scripts/kernel-mismatch.sh",
+        "return-type": "json",
+        "interval": 300,
+        "tooltip": true
+    },
+
+    "custom/systemd": {
+        "exec": "$HOME/.config/waybar/scripts/systemd-monitor.sh",
+        "return-type": "json",
+        "interval": 30,
+        "tooltip": true
+    },
+
+    "custom/sparkline": {
+        "exec": "$HOME/.config/waybar/scripts/sparkline.sh",
+        "return-type": "json",
+        "interval": 3,
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "wezterm start btop"
+    },
+
+    "custom/tailscale": {
+        "exec": "$HOME/.config/waybar/scripts/tailscale-status.sh",
+        "return-type": "json",
+        "interval": 30,
+        "tooltip": true,
+        "on-click": "wezterm start -- bash -c 'tailscale status; echo; read -p \"Press enter to close...\"'",
+        "on-click-right": "$HOME/.config/waybar/scripts/tailscale-menu.sh"
+    },
+
+    "custom/cava": {
+        "exec": "$HOME/.config/waybar/scripts/cava-waybar.sh",
+        "return-type": "json",
+        "tooltip": true,
+    },
+
+    "custom/music": {
+        "exec": "playerctl metadata --format '{\"text\":\"{{ emoji(status) }} {{ artist }} - {{ title }}\",\"tooltip\":\"{{ artist }} - {{ title }}\\n{{ album }}\",\"class\":\"{{ lc(status) }}\"}' 2>/dev/null || echo '{\"text\":\"\",\"class\":\"stopped\"}'",
+        "return-type": "json",
+        "interval": 5,
+        "max-length": 50,
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
     }
 }

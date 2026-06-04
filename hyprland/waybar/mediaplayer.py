@@ -27,27 +27,58 @@ def on_play(player, status, manager):
     on_metadata(player, player.props.metadata, manager)
 
 
-def on_metadata(player, metadata, manager):
-    logger.info('Received new metadata')
-    track_info = ''
-
+def build_track_info(player):
+    metadata = player.props.metadata
     if player.props.player_name == 'spotify' and \
             'mpris:trackid' in metadata.keys() and \
-            ':ad:' in player.props.metadata['mpris:trackid']:
-        track_info = 'AD PLAYING'
-    elif player.get_artist() != '' and player.get_title() != '':
-        track_info = '{artist} - {title}'.format(artist=player.get_artist(),
-                                                 title=player.get_title())
-    else:
-        track_info = player.get_title()
+            ':ad:' in metadata['mpris:trackid']:
+        return 'AD PLAYING'
+    artist = player.get_artist() or ''
+    title = player.get_title() or ''
+    if artist and title:
+        return '{artist} - {title}'.format(artist=artist, title=title)
+    return title
 
-    if player.props.status != 'Playing' and track_info:
+
+def find_best_player(manager):
+    paused = None
+    any_match = None
+    for p in manager.props.players:
+        if not player_matches(p.props.player_name, selected_player_global):
+            continue
+        info = build_track_info(p)
+        if not info:
+            continue
+        any_match = p
+        status = p.props.status
+        if status == 'Playing':
+            return p
+        if paused is None and status == 'Paused':
+            paused = p
+    return paused or any_match
+
+
+def on_metadata(player, metadata, manager):
+    logger.info('Received new metadata')
+    best = find_best_player(manager) or player
+    track_info = build_track_info(best)
+    if best.props.status != 'Playing' and track_info:
         track_info = ' ' + track_info
-    write_output(track_info, player)
+    write_output(track_info, best)
+
+
+def player_matches(player_name, selected_player):
+    if selected_player is None:
+        return True
+    name = player_name.name if hasattr(player_name, 'name') else player_name
+    return name == selected_player or name.startswith(selected_player + '.')
+
+
+selected_player_global = None
 
 
 def on_player_appeared(manager, player, selected_player=None):
-    if player is not None and (selected_player is None or player.name == selected_player):
+    if player is not None and player_matches(player, selected_player):
         init_player(manager, player)
     else:
         logger.debug("New player appeared, but it's not the selected player, skipping")
@@ -55,6 +86,15 @@ def on_player_appeared(manager, player, selected_player=None):
 
 def on_player_vanished(manager, player):
     logger.info('Player has vanished')
+    for remaining in manager.props.players:
+        if remaining is player:
+            continue
+        if player_matches(remaining.props.player_name, selected_player_global):
+            try:
+                on_metadata(remaining, remaining.props.metadata, manager)
+            except Exception:
+                pass
+            return
     sys.stdout.write('\n')
     sys.stdout.flush()
 
@@ -63,6 +103,8 @@ last_track_info = {}
 
 def poll_metadata(manager):
     for player in manager.props.players:
+        if not player_matches(player.props.player_name, selected_player_global):
+            continue
         key = player.props.player_name
         try:
             artist = player.get_artist() or ''
@@ -119,6 +161,9 @@ def main():
     # Log the sent command line arguments
     logger.debug('Arguments received {}'.format(vars(arguments)))
 
+    global selected_player_global
+    selected_player_global = arguments.player
+
     manager = Playerctl.PlayerManager()
     loop = GLib.MainLoop()
 
@@ -131,7 +176,7 @@ def main():
     GLib.timeout_add_seconds(2, poll_metadata, manager)
 
     for player in manager.props.player_names:
-        if arguments.player is not None and arguments.player != player.name:
+        if not player_matches(player, arguments.player):
             logger.debug('{player} is not the filtered player, skipping it'
                          .format(player=player.name)
                          )
