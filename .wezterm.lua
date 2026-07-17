@@ -12,7 +12,11 @@ config.initial_rows = 28
 config.window_background_opacity = 0.80
 
 -- Font size - base size that works on 1440p
-config.font_size = 10
+config.font_size = 12
+
+if wezterm.target_triple:find("darwin") then
+  config.alternate_buffer_wheel_scroll_speed = 0
+end
 
 -- Enable Wayland for native scaling support
 config.enable_wayland = true
