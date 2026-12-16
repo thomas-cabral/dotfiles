@@ -1,0 +1,18 @@
+/* Date and weather (group/today) */
+#today {
+    background-color: #111827;
+    border-radius: 14px;
+}
+
+#clock.date,
+#custom-weather {
+    color: #ffffff;
+    padding: 0 8px;
+    margin: 4px;
+    border-radius: 0;
+}
+
+/* Progress line: highest chance of rain in the next 12 hours. */
+#custom-weather.rain {
+    background-image: linear-gradient(#89b4fa, #89b4fa), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}

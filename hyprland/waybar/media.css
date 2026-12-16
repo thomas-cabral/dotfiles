@@ -1,0 +1,70 @@
+/* Media widget (group/media). Spacing sits on the children so the pill
+   collapses to nothing when they are all hidden. */
+#media {
+    background-color: #111827;
+    border-radius: 14px;
+}
+
+#image.cover {
+    margin: 4px 0 4px 5px;
+}
+
+#image.cover.empty {
+    margin: 0;
+}
+
+#custom-media {
+    padding: 0 10px;
+    margin: 4px;
+    border-radius: 0;
+}
+
+/* Keep above TEXT_WIDTH in mediaplayer.py, or scrolling resizes the bar. */
+#custom-media.long {
+    min-width: 208px;
+}
+
+#custom-media.paused {
+    opacity: 0.65;
+}
+
+#custom-media-prev,
+#custom-media-play,
+#custom-media-next {
+    padding: 0 8px;
+    margin: 8px 0;
+    border-radius: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+#custom-media-play {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+#custom-media-next {
+    margin-right: 8px;
+}
+
+#custom-media-prev:hover,
+#custom-media-play:hover,
+#custom-media-next:hover {
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+/* Progress line colour: mediaplayer.py picks the class nearest the cover. */
+#custom-media.neutral { background-image: linear-gradient(#cdd6f4, #cdd6f4), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue0 { background-image: linear-gradient(#e56767, #e56767), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue1 { background-image: linear-gradient(#e5a667, #e5a667), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue2 { background-image: linear-gradient(#e5e567, #e5e567), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue3 { background-image: linear-gradient(#a6e567, #a6e567), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue4 { background-image: linear-gradient(#67e567, #67e567), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue5 { background-image: linear-gradient(#67e5a6, #67e5a6), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue6 { background-image: linear-gradient(#67e5e5, #67e5e5), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue7 { background-image: linear-gradient(#67a6e5, #67a6e5), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue8 { background-image: linear-gradient(#6767e5, #6767e5), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue9 { background-image: linear-gradient(#a667e5, #a667e5), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue10 { background-image: linear-gradient(#e567e5, #e567e5), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }
+#custom-media.hue11 { background-image: linear-gradient(#e567a6, #e567a6), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12)); }

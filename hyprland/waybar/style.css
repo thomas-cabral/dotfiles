@@ -1,3 +1,9 @@
+@import "progress.css";
+@import "media.css";
+@import "usage.css";
+@import "system.css";
+@import "today.css";
+@import "volume.css";
 
 * {
     font-family: "Fira Sans Semibold", "Font Awesome 6 Free", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
@@ -83,7 +89,6 @@ window#waybar.hidden {
     opacity: 1;
 }
 
-#clock,
 #battery,
 #cpu,
 #memory,
@@ -92,26 +97,12 @@ window#waybar.hidden {
 #backlight,
 #network,
 #pulseaudio,
-#wireplumber,
-#custom-media,
 #mode,
 #idle_inhibitor,
 #mpd,
 #bluetooth,
 #custom-hyprPicker,
-#custom-power-menu,
-#custom-spotify,
-#custom-weather,
-#custom-weather.severe,
-#custom-weather.sunnyDay,
-#custom-weather.clearNight,
-#custom-weather.cloudyFoggyDay,
-#custom-weather.cloudyFoggyNight,
-#custom-weather.rainyDay,
-#custom-weather.rainyNight,
-#custom-weather.showyIcyDay,
-#custom-weather.snowyIcyNight,
-#custom-weather.default {
+#custom-power-menu {
     background-color: #111827;
     border-radius: 14px;
     padding: 6px;  /* Adjusted padding */
@@ -121,12 +112,6 @@ window#waybar.hidden {
     background-color: #111827;
     border-radius: 14px;
     padding: 6px;
-}
-
-#custom-spotify {
-    background-color: #111827;
-    border-radius: 14px;
-    padding: 3px 12px;
 }
 
 #tray {
@@ -141,13 +126,6 @@ window#waybar.hidden {
     padding: 6px;
 }
 
-#custom-gpu {
-    color: #a6e3a1;
-    background-color: #111827;
-    padding: 6px;
-    border-radius: 14px;
-}
-
 #memory {
     color: #ebcb8b;
     background-color: #111827;
@@ -160,48 +138,11 @@ window#waybar.hidden {
     padding: 6px;
 }
 
-#custom-storage {
-    background-color: #111827;
-    border-radius: 14px;
-    padding: 6px;
-}
-
 #custom-launcher {
     background-color: #1b242b;
     color: #6a92d7;
     border-radius: 7.5px;
     padding: 3px 6px;  /* Adjusted padding */
-}
-
-#custom-weather.severe {
-    color: #eb937d;
-}
-
-#custom-weather.sunnyDay {
-    color: #c2ca76;
-}
-
-#custom-weather.clearNight {
-    color: #cad3f5;
-}
-
-#custom-weather.cloudyFoggyDay,
-#custom-weather.cloudyFoggyNight {
-    color: #c2ddda;
-}
-
-#custom-weather.rainyDay,
-#custom-weather.rainyNight {
-    color: #5aaca5;
-}
-
-#custom-weather.showyIcyDay,
-#custom-weather.snowyIcyNight {
-    color: #d6e7e5;
-}
-
-#custom-weather.default {
-    color: #dbd9d8;
 }
 
 /* If workspaces is the leftmost module, omit left margin */
@@ -220,10 +161,6 @@ window#waybar.hidden {
 
 #backlight {
     color: #8fbcbb;
-}
-
-#clock {
-    color: #c8d2e0;
 }
 
 #battery {
@@ -276,20 +213,6 @@ label:focus {
     color: #f53c3c;
 }
 
-#custom-media {
-    background-color: #66cc99;
-    color: #2a5c45;
-    min-width: 100px;
-}
-
-#custom-media.custom-spotify {
-    background-color: #66cc99;
-}
-
-#custom-media.custom-vlc {
-    background-color: #ffa000;
-}
-
 #temperature {
     background-color: #f0932b;
 }
@@ -339,22 +262,6 @@ label:focus {
 #keyboard-state > label.locked {
     background: rgba(0, 0, 0, 0.2);
 }
-/* CC Usage Module */
-#custom-ccusage {
-    background-color: #111827;
-    padding: 6px;
-    border-radius: 10px;
-}
-#custom-ccusage.ccusage-low {
-    color: #a6e3a1;
-}
-#custom-ccusage.ccusage-med {
-    color: #f9e2af;
-}
-#custom-ccusage.ccusage-high {
-    color: #f38ba8;
-}
-
 /* Kernel Mismatch Module */
 #custom-kernel {
     background-color: #111827;
@@ -372,45 +279,17 @@ label:focus {
     min-width: 0;
 }
 
-/* Systemd Monitor Module */
-#custom-systemd {
+/* Tailscale (group/tailscale) */
+#tailscale {
     background-color: #111827;
-    padding: 6px;
-    border-radius: 10px;
-}
-#custom-systemd.failed {
-    color: #fab387;
-}
-#custom-systemd.ok {
-    color: transparent;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
+    border-radius: 14px;
 }
 
-/* Sparkline Module */
-#custom-sparkline {
-    color: #89b4fa;
-    background-color: #111827;
-    padding: 6px;
-    border-radius: 10px;
-    font-size: 14px;
-}
-
-/* Tailscale Module */
 #custom-tailscale {
-    background-color: #111827;
-    padding: 6px;
-    border-radius: 10px;
-}
-#custom-tailscale.connected {
-    color: #a6e3a1;
-}
-#custom-tailscale.exit-node {
-    color: #cba6f7;
-}
-#custom-tailscale.disconnected {
-    color: #6c7086;
+    color: #ffffff;
+    padding: 0 8px;
+    margin: 4px 5px;
+    border-radius: 0;
 }
 
 /* CAVA Visualizer Module */

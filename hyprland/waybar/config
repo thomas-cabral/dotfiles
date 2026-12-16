@@ -17,21 +17,17 @@
 
     "modules-left": [
         "hyprland/workspaces",
-        "custom/spotify",
-        "custom/ccusage"
+        "group/media",
+        "group/usage"
     ],
     "modules-center": [
-        "clock#date",
-        "custom/weather"
+        "group/today"
     ],
     "modules-right": [
         "custom/kernel",
-        "custom/systemd",
-        "custom/storage",
-        "custom/sparkline",
-        "custom/gpu",
-        "wireplumber",
-        "custom/tailscale",
+        "group/system",
+        "group/volume",
+        "group/tailscale",
         "custom/screenshot_t",
         "tray",
         "custom/power"
@@ -132,21 +128,98 @@
         "tooltip-format-wifi": " {essid} {frequency}MHz\nStrength: {signaldBm}dBm ({signalStrength}%)\nIP: {ipaddr}/{cidr}\n {bandwidthUpBits}  {bandwidthDownBits}",
         "interval": 10
     },
-    "custom/storage": {
-        "format": " {}",
-        "format-alt": "{percentage}% ",
-        "format-alt-click": "click-right",
-        "return-type": "json",
-        "interval": 60,
-        "exec": "~/.config/waybar/modules/storage.sh"
+    // System meters. custom/sys-cpu runs the sampler, which saves the other
+    // cells for the rest to read; a cell with no data stays hidden.
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/sys-cpu",
+            "custom/sys-ram",
+            "custom/sys-gpu0",
+            "custom/sys-gpu1",
+            "custom/sys-disk"
+        ]
     },
 
-    "custom/ccusage": {
+    "custom/sys-cpu": {
+        "exec": "~/.config/waybar/scripts/sysmon.py",
+        "return-type": "json",
+        "align": 0,
+        "on-click": "wezterm start btop"
+    },
+
+    "custom/sys-ram": {
+        "exec": "cat $XDG_RUNTIME_DIR/waybar-system/ram 2>/dev/null",
+        "return-type": "json",
+        "interval": 2,
+        "align": 0,
+        "on-click": "wezterm start btop"
+    },
+
+    "custom/sys-gpu0": {
+        "exec": "cat $XDG_RUNTIME_DIR/waybar-system/gpu0 2>/dev/null",
+        "return-type": "json",
+        "interval": 2,
+        "align": 0,
+        "on-click": "nvidia-settings"
+    },
+
+    "custom/sys-gpu1": {
+        "exec": "cat $XDG_RUNTIME_DIR/waybar-system/gpu1 2>/dev/null",
+        "return-type": "json",
+        "interval": 2,
+        "align": 0,
+        "on-click": "nvidia-settings"
+    },
+
+    "custom/sys-disk": {
+        "exec": "cat $XDG_RUNTIME_DIR/waybar-system/disk 2>/dev/null",
+        "return-type": "json",
+        "interval": 2,
+        "align": 0
+    },
+
+    // Token meter. custom/usage-cost does the fetching and sends signal 10 so
+    // the provider cells re-read what it saved.
+    "group/usage": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/usage-claude",
+            "custom/usage-gemini",
+            "custom/usage-agy",
+            "custom/usage-cost"
+        ]
+    },
+
+    "custom/usage-claude": {
+        "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh cell claude",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 10,
+        "align": 0
+    },
+
+    "custom/usage-gemini": {
+        "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh cell gemini",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 10,
+        "align": 0
+    },
+
+    "custom/usage-agy": {
+        "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh cell agy",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 10,
+        "align": 0
+    },
+
+    "custom/usage-cost": {
         "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh",
         "return-type": "json",
         "interval": 180,
-        "format": "💰 {}",
-        "tooltip": true
+        "align": 0
     },
 
     "backlight": {
@@ -167,14 +240,21 @@
         },
         "tooltip": "true"
     },
+    // Date and weather. Clicking the clock opens the calendar pop-up.
+    "group/today": {
+        "orientation": "horizontal",
+        "modules": [
+            "clock#date",
+            "custom/weather"
+        ]
+    },
+
     "custom/weather": {
-        "format": "{}",
-        "format-alt": "{alt}: {}",
-        "format-alt-click": "click-right",
-        "interval": 3600,
+        "exec": "~/.config/waybar/scripts/weather.py 'Inverness,FL'",
         "return-type": "json",
-        "exec": "wttrbar --fahrenheit --mph --nerd --hide-conditions --ampm --location 'Inverness,FL'",
-        "tooltip": true
+        "interval": 600,
+        "align": 0,
+        "on-click": "xdg-open 'https://wttr.in/Inverness,FL'"
     },
     "custom/pacman": {
         "format": "<big>􏆲</big>  {}",
@@ -187,27 +267,66 @@
         "min-length": 3
     },
 
-"custom/spotify": {
-    "exec": "~/.config/waybar/mediaplayer.py --player chromium",
-    "format": "{}  ",
-    "return-type": "json",
-    "escape": true,
-    "on-click": "playerctl -p chromium play-pause",
-    "on-scroll-up": "playerctl -p chromium next",
-    "on-scroll-down": "playerctl -p chromium previous"
-},
+    // Cover, title/artist and buttons. mediaplayer.py feeds custom/media and
+    // sends signal 9 when the cover or the buttons need a refresh.
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": [
+            "image#cover",
+            "custom/media",
+            "custom/media-prev",
+            "custom/media-play",
+            "custom/media-next"
+        ]
+    },
+
+    "image#cover": {
+        "exec": "~/.config/waybar/scripts/media.sh cover",
+        "size": 34,
+        "interval": "once",
+        "signal": 9,
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/media.sh play-pause"
+    },
 
     "custom/media": {
-        "format": "{0} {1}",
+        "exec": "~/.config/waybar/mediaplayer.py",
         "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        //"exec": "~/.config/waybar/mediaplayer.py" // Script in resources folder
-        // "exec": "~/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+        "align": 0,
+        "on-click": "~/.config/waybar/scripts/media.sh play-pause",
+        "on-scroll-up": "~/.config/waybar/scripts/media.sh next",
+        "on-scroll-down": "~/.config/waybar/scripts/media.sh previous"
+    },
+
+    "custom/media-prev": {
+        "exec": "~/.config/waybar/scripts/media.sh button",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "format": "",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/media.sh previous"
+    },
+
+    "custom/media-play": {
+        "exec": "~/.config/waybar/scripts/media.sh button",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "format": "{icon}",
+        "format-icons": { "playing": "", "default": "" },
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/media.sh play-pause"
+    },
+
+    "custom/media-next": {
+        "exec": "~/.config/waybar/scripts/media.sh button",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "format": "",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/media.sh next"
     },
 
     "custom/power": {
@@ -223,9 +342,25 @@
     },
 
     "clock#date": {
-        "format": "󰥔  {:%I:%M %p \n %b %d}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "today-format": "<b>{}</b>"
+        "format": "<span font_features='tnum=1'><span size='10500'>{0:%I:%M %p}</span>\n<span size='8500' alpha='60%' weight='normal'>{0:%a, %b %d}</span></span>",
+        "align": 0,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "format": {
+                "months": "<b>{}</b>",
+                "weekdays": "<span color='#94a3b8'>{}</span>",
+                "weeks": "<span color='#4b5563'>{:%V}</span>",
+                "today": "<span color='#a6e3a1'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_down",
+            "on-scroll-down": "shift_up",
+            "on-click-right": "shift_reset"
+        },
+        "on-click": "~/.config/waybar/scripts/calendar-popup.py"
     },
 
     "custom/gammastep": {
@@ -257,16 +392,6 @@
         "interval": 1,
         //"format": " {}%", // Icon: microchip
         "format": "{max_frequency}GHz <span color=\"darkgray\">| {usage}%</span>",
-        "max-length": 13,
-        "min-length": 13
-    },
-
-    "custom/gpu": {
-        "exec": "~/.config/waybar/scripts/gpu.sh",
-        "return-type": "json",
-        "interval": 2,
-        "format": "󰍛 {}",
-        "on-click": "nvidia-settings",
         "max-length": 13,
         "min-length": 13
     },
@@ -324,8 +449,10 @@
             "9": "九",
             "10": "十",
         },
-        "on-scroll-up": "hyprctl dispatch workspace e+1 1>/dev/null",
-        "on-scroll-down": "hyprctl dispatch workspace e-1 1>/dev/null",
+        // Hyprland >= 0.55 Lua config: IPC dispatch strings are evaluated as Lua,
+        // so the old "hyprctl dispatch workspace e+1" is a syntax error now.
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })' 1>/dev/null",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })' 1>/dev/null",
         "sort-by-number": true,
         "active-only": false,
     },
@@ -358,27 +485,24 @@
         "on-click-right": "amixer sset Master toggle"
     },
 
-    "wireplumber": {
-        "on-click": "pavucontrol",
-        "on-click-right": "amixer sset Master toggle 1>/dev/null",
-        //on-click: "${wpctl} set-mute @DEFAULT_AUDIO_SINK@ toggle";
-        //on-scroll-down: "${wpctl} set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 0.04+";
-        //on-scroll-up: "${wpctl} set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 0.04-";
-        "format": "<span foreground='#fab387'>{icon}</span>  {volume}%",
-        "format-muted": " ",
-        "format-source": "",
-        "format-source-muted": "",
-        //"format-muted": "<span foreground='#fab387'> </span>",
-        //"format-icons": [ "<span foreground='#fab387'></span>" ]
-        "format-icons": {
-            "headphone": " ",
-            "hands-free": " ",
-            "headset": " ",
-            "phone": " ",
-            "portable": " ",
-            "car": " ",
-            "default": [" ", " ", " "]
-        },
+    // A group only so the level line sits inside the pill, like the others.
+    "group/volume": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/volume"
+        ]
+    },
+
+    "custom/volume": {
+        "exec": "~/.config/waybar/scripts/volume.py",
+        "return-type": "json",
+        "align": 0,
+        "smooth-scrolling-threshold": 1,
+        "on-click": "~/.config/waybar/scripts/mixer-popup.py",
+        "on-click-right": "~/.config/waybar/scripts/volume.py mute",
+        "on-click-middle": "~/.config/waybar/scripts/volume.py next",
+        "on-scroll-up": "~/.config/waybar/scripts/volume.py up",
+        "on-scroll-down": "~/.config/waybar/scripts/volume.py down"
     },
 
     "tray": {
@@ -393,29 +517,20 @@
         "tooltip": true
     },
 
-    "custom/systemd": {
-        "exec": "$HOME/.config/waybar/scripts/systemd-monitor.sh",
-        "return-type": "json",
-        "interval": 30,
-        "tooltip": true
-    },
-
-    "custom/sparkline": {
-        "exec": "$HOME/.config/waybar/scripts/sparkline.sh",
-        "return-type": "json",
-        "interval": 3,
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "wezterm start btop"
+    "group/tailscale": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/tailscale"
+        ]
     },
 
     "custom/tailscale": {
-        "exec": "$HOME/.config/waybar/scripts/tailscale-status.sh",
+        "exec": "~/.config/waybar/scripts/tailnet.py",
         "return-type": "json",
-        "interval": 30,
-        "tooltip": true,
-        "on-click": "wezterm start -- bash -c 'tailscale status; echo; read -p \"Press enter to close...\"'",
-        "on-click-right": "$HOME/.config/waybar/scripts/tailscale-menu.sh"
+        "interval": 15,
+        "signal": 11,
+        "align": 0,
+        "on-click": "~/.config/waybar/scripts/exit-node-popup.py"
     },
 
     "custom/cava": {

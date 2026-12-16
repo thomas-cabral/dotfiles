@@ -1,0 +1,29 @@
+/* System meters (group/system) */
+#system {
+    background-color: #111827;
+    border-radius: 14px;
+}
+
+#custom-sys-cpu,
+#custom-sys-ram,
+#custom-sys-gpu0,
+#custom-sys-gpu1,
+#custom-sys-disk {
+    padding: 0 8px;
+    margin: 4px;
+    border-radius: 0;
+}
+
+/* Only the disk cell has a progress line. Same colours as COLORS in
+   scripts/sysmon.py */
+#custom-sys-disk.low {
+    background-image: linear-gradient(#a6e3a1, #a6e3a1), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}
+
+#custom-sys-disk.med {
+    background-image: linear-gradient(#f9e2af, #f9e2af), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}
+
+#custom-sys-disk.high {
+    background-image: linear-gradient(#f38ba8, #f38ba8), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}

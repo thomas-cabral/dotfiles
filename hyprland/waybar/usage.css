@@ -1,0 +1,33 @@
+/* Token meter (group/usage) */
+#usage {
+    background-color: #111827;
+    border-radius: 14px;
+}
+
+#custom-usage-claude,
+#custom-usage-gemini,
+#custom-usage-agy,
+#custom-usage-cost {
+    padding: 0 8px;
+    margin: 4px 5px;
+    border-radius: 0;
+}
+
+/* Keep these in step with level_color in scripts/ccusage-waybar.sh */
+#custom-usage-claude.low,
+#custom-usage-gemini.low,
+#custom-usage-agy.low {
+    background-image: linear-gradient(#a6e3a1, #a6e3a1), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}
+
+#custom-usage-claude.med,
+#custom-usage-gemini.med,
+#custom-usage-agy.med {
+    background-image: linear-gradient(#f9e2af, #f9e2af), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}
+
+#custom-usage-claude.high,
+#custom-usage-gemini.high,
+#custom-usage-agy.high {
+    background-image: linear-gradient(#f38ba8, #f38ba8), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}

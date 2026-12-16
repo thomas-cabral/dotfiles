@@ -1,0 +1,20 @@
+/* Volume (group/volume) */
+#volume {
+    background-color: #111827;
+    border-radius: 14px;
+}
+
+#custom-volume {
+    color: #ffffff;
+    padding: 0 8px;
+    margin: 4px 5px;
+    border-radius: 0;
+}
+
+#custom-volume.on {
+    background-image: linear-gradient(#fab387, #fab387), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}
+
+#custom-volume.muted {
+    background-image: linear-gradient(#4b5563, #4b5563), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
+}
