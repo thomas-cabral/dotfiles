@@ -1,0 +1,17 @@
+# Model watch settings (scripts/modelwatch.py and the page on workspace 4).
+
+# Discussion that makes a new release light the icon in the bar.
+hacker_news_points = 200
+
+# Labs whose new models show under "Just dropped".
+# openrouter = its name in OpenRouter links, huggingface = its account there.
+[labs]
+OpenAI    = { openrouter = "openai",     huggingface = "openai" }
+Anthropic = { openrouter = "anthropic" }
+Google    = { openrouter = "google",     huggingface = "google" }
+Qwen      = { openrouter = "qwen",       huggingface = "Qwen" }
+DeepSeek  = { openrouter = "deepseek",   huggingface = "deepseek-ai" }
+"Z.ai"    = { openrouter = "z-ai",       huggingface = "zai-org" }
+MiniMax   = { openrouter = "minimax",    huggingface = "MiniMaxAI" }
+Moonshot  = { openrouter = "moonshotai", huggingface = "moonshotai" }
+Mistral   = { openrouter = "mistralai",  huggingface = "mistralai" }

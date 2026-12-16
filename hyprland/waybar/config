@@ -188,7 +188,8 @@
             "custom/usage-1",
             "custom/usage-2",
             "custom/usage-3",
-            "custom/usage-cost"
+            "custom/usage-cost",
+            "custom/models"
         ]
     },
 
@@ -228,7 +229,17 @@
         "exec": "~/.config/waybar/scripts/usage.py",
         "return-type": "json",
         "interval": 180,
-        "align": 0
+        "align": 0,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 4 })' >/dev/null"
+    },
+
+    // Shows only while there is an unread model release worth knowing about.
+    "custom/models": {
+        "exec": "~/.config/waybar/scripts/modelwatch.py",
+        "return-type": "json",
+        "interval": 600,
+        "signal": 12,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 4 })' >/dev/null"
     },
 
     "backlight": {

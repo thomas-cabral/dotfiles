@@ -17,7 +17,9 @@ hl.monitor({ output = secondary, mode = "2560x1440@144", position = "2560x0", sc
 hl.workspace_rule({ workspace = "1", monitor = primary, default = true })
 hl.workspace_rule({ workspace = "2", monitor = primary })
 hl.workspace_rule({ workspace = "3", monitor = primary })
-hl.workspace_rule({ workspace = "4", monitor = primary })
+-- Workspace 4 is the AI models page: it starts whenever the workspace is opened empty.
+hl.workspace_rule({ workspace = "4", monitor = primary,
+    on_created_empty = "wezterm start --class modelboard -- $HOME/.config/waybar/scripts/modelboard.py" })
 hl.workspace_rule({ workspace = "5", monitor = primary })
 hl.workspace_rule({ workspace = "6", monitor = secondary, default = true })
 hl.workspace_rule({ workspace = "7", monitor = secondary })

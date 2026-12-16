@@ -15,6 +15,12 @@
     border-radius: 0;
 }
 
+#custom-models {
+    padding: 0 8px 0 2px;
+    margin: 4px 5px 4px 0;
+    border-radius: 0;
+}
+
 /* Upper line: the short window. Same colours as COLORS in scripts/usage.py */
 #custom-usage-0.low,
 #custom-usage-1.low,
