@@ -12,9 +12,10 @@ config.initial_rows = 28
 config.window_background_opacity = 0.80
 
 -- Font size - base size that works on 1440p
-config.font_size = 12
+config.font_size = 10
 
 if wezterm.target_triple:find("darwin") then
+  config.font_size = 12
   config.alternate_buffer_wheel_scroll_speed = 0
 end
 
