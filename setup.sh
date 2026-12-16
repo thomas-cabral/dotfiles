@@ -85,6 +85,10 @@ create_symlink "$DOTFILES_DIR/.wezterm.lua" "$HOME/.wezterm.lua"
 # tmux config (goes in home directory, not .config)
 create_symlink "$DOTFILES_DIR/.tmux.conf" "$HOME/.tmux.conf"
 
+# tmux status bar scripts
+mkdir -p "$CONFIG_DIR/tmux"
+create_symlink "$DOTFILES_DIR/tmux/scripts" "$CONFIG_DIR/tmux/scripts"
+
 # tmux plugins (external repos, cloned rather than vendored)
 mkdir -p "$TMUX_PLUGIN_DIR"
 clone_plugin "https://github.com/catppuccin/tmux" "$TMUX_PLUGIN_DIR/catppuccin/tmux"
