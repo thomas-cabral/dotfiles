@@ -22,6 +22,7 @@ FETCHERS = Path.home() / '.config/tmux/scripts'  # shared with the tmux widget
 SLOTS = 4             # custom/usage-0 and up in the config
 FRESH = 150           # seconds one monitor's run also serves the others
 IN_USE = 0.5          # % of any limit that counts as using a subscription
+TIGHT = 60            # % from which a single model's limit shows on the bar
 DAY = 86400
 WEEK = 7 * DAY
 COLORS = {'low': '#a6e3a1', 'med': '#f9e2af', 'high': '#f38ba8'}
@@ -131,18 +132,28 @@ def ago(seconds):
     return f'{minutes // 60}h ago' if minutes < 2880 else f'{minutes // 1440} days ago'
 
 
-def until(reset, exact=False):
-    """Countdown within a day, then weekday and (nearest) hour, then the date."""
+def countdown(reset):
+    """Time left in one unit: 6d, 31h, 95m."""
+    left = reset - time.time()
+    if left <= 0:
+        return ''
+    if left >= 2 * DAY:
+        return f'{left / DAY:.0f}d'
+    return f'{left / 3600:.0f}h' if left >= 2 * 3600 else f'{left // 60:.0f}m'
+
+
+def until(reset):
+    """Countdown within a day, then weekday and time, then the date."""
     left = reset - time.time()
     if left <= 0:
         return ''
     hours, minutes = int(left // 3600), int(left % 3600 // 60)
     if left < DAY:
         return f'{hours}h{minutes:02d}m' if hours else f'{minutes}m'
-    # Resets can land a hair before the hour, so round rather than cut.
-    moment = datetime.fromtimestamp(reset + (30 if exact else 1800))
+    # Resets can land a hair before the minute, so round rather than cut.
+    moment = datetime.fromtimestamp(reset + 30)
     if left < WEEK:
-        minute = f':{moment:%M}' if exact and moment.minute else ''
+        minute = f':{moment:%M}' if moment.minute else ''
         return f'{moment:%a %-I}{minute} {moment:%p}'
     return f'{moment:%b %-d}'
 
@@ -169,21 +180,27 @@ def step(percent):
 
 
 def service_cell(service, tooltip):
-    """Shortest limit on the first line, longest on the second."""
+    """Name and time to the longest limit's reset, then each limit's use.
+
+    The shortest limit's own reset follows its percentage.
+    """
     main = sorted((w for w in service.windows if not w.scoped), key=lambda w: w.length)
     if not main:
         main = service.windows[:1]
     first, last = main[0], main[-1]
-    title, classes = f'{escape(service.name)} {colored(first.used)}', [level(first.used), f'p{step(first.used)}']
+    title = escape(service.name)
+    if countdown(last.reset):
+        title += f" <span size='8500' weight='normal'>{dim(countdown(last.reset))}</span>"
+    below, classes = colored(first.used), [level(first.used), f'p{step(first.used)}']
     if first is last:  # a plan with a single limit
-        below = dim(' · '.join(filter(None, (first.name, until(first.reset)))))
+        below += ' ' + dim(first.name)
     else:
-        title += f" <span size='8500' weight='normal'>{dim(until(first.reset))}</span>"
-        reset = until(last.reset)
-        below = f"{dim(last.name)} {colored(last.used)}" + (dim(f' · {reset}') if reset else '')
+        if countdown(first.reset):
+            below += ' ' + dim(countdown(first.reset))
+        below += dim(' · ') + colored(last.used)
         classes += ['two', f'w{level(last.used)}{step(last.used)}']
     for window in service.windows:
-        if window.scoped and window.used >= 60:
+        if window.scoped and window.used >= TIGHT:
             below += dim(' · ') + f'{dim(window.name)} {colored(window.used)}'
     return {'text': two_lines(title, below), 'tooltip': tooltip, 'class': classes}
 
@@ -193,7 +210,7 @@ def service_tooltip(services):
     for service in services:
         lines.append(f'<b>{escape(service.name)}</b>')
         for window in service.windows:
-            reset = until(window.reset, exact=True)
+            reset = until(window.reset)
             if reset and window.reset - time.time() < DAY:
                 reset += ' left'
             elif reset:
