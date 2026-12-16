@@ -179,36 +179,45 @@
         "align": 0
     },
 
-    // Token meter. custom/usage-cost does the fetching and sends signal 10 so
-    // the provider cells re-read what it saved.
+    // Token meter. custom/usage-cost gathers everything and sends signal 10 so
+    // the slots re-read it. Subscriptions fill the slots in use; others hide.
     "group/usage": {
         "orientation": "horizontal",
         "modules": [
-            "custom/usage-claude",
-            "custom/usage-gemini",
-            "custom/usage-agy",
+            "custom/usage-0",
+            "custom/usage-1",
+            "custom/usage-2",
+            "custom/usage-3",
             "custom/usage-cost"
         ]
     },
 
-    "custom/usage-claude": {
-        "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh cell claude",
+    "custom/usage-0": {
+        "exec": "cat $XDG_RUNTIME_DIR/waybar-usage/slot0 2>/dev/null",
         "return-type": "json",
         "interval": "once",
         "signal": 10,
         "align": 0
     },
 
-    "custom/usage-gemini": {
-        "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh cell gemini",
+    "custom/usage-1": {
+        "exec": "cat $XDG_RUNTIME_DIR/waybar-usage/slot1 2>/dev/null",
         "return-type": "json",
         "interval": "once",
         "signal": 10,
         "align": 0
     },
 
-    "custom/usage-agy": {
-        "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh cell agy",
+    "custom/usage-2": {
+        "exec": "cat $XDG_RUNTIME_DIR/waybar-usage/slot2 2>/dev/null",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 10,
+        "align": 0
+    },
+
+    "custom/usage-3": {
+        "exec": "cat $XDG_RUNTIME_DIR/waybar-usage/slot3 2>/dev/null",
         "return-type": "json",
         "interval": "once",
         "signal": 10,
@@ -216,7 +225,7 @@
     },
 
     "custom/usage-cost": {
-        "exec": "$HOME/.config/waybar/scripts/ccusage-waybar.sh",
+        "exec": "~/.config/waybar/scripts/usage.py",
         "return-type": "json",
         "interval": 180,
         "align": 0

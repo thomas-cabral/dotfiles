@@ -4,30 +4,202 @@
     border-radius: 14px;
 }
 
-#custom-usage-claude,
-#custom-usage-gemini,
-#custom-usage-agy,
-#custom-usage-cost {
+#custom-usage-cost,
+#custom-usage-0,
+#custom-usage-1,
+#custom-usage-2,
+#custom-usage-3 {
+    color: #ffffff;
     padding: 0 8px;
     margin: 4px 5px;
     border-radius: 0;
 }
 
-/* Keep these in step with level_color in scripts/ccusage-waybar.sh */
-#custom-usage-claude.low,
-#custom-usage-gemini.low,
-#custom-usage-agy.low {
+/* Upper line: the short window. Same colours as COLORS in scripts/usage.py */
+#custom-usage-0.low,
+#custom-usage-1.low,
+#custom-usage-2.low,
+#custom-usage-3.low {
     background-image: linear-gradient(#a6e3a1, #a6e3a1), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
 }
 
-#custom-usage-claude.med,
-#custom-usage-gemini.med,
-#custom-usage-agy.med {
+#custom-usage-0.med,
+#custom-usage-1.med,
+#custom-usage-2.med,
+#custom-usage-3.med {
     background-image: linear-gradient(#f9e2af, #f9e2af), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
 }
 
-#custom-usage-claude.high,
-#custom-usage-gemini.high,
-#custom-usage-agy.high {
+#custom-usage-0.high,
+#custom-usage-1.high,
+#custom-usage-2.high,
+#custom-usage-3.high {
     background-image: linear-gradient(#f38ba8, #f38ba8), linear-gradient(alpha(#ffffff, 0.12), alpha(#ffffff, 0.12));
 }
+
+/* Lower line: the week, drawn as a bottom border below the upper one. */
+#custom-usage-0.two,
+#custom-usage-1.two,
+#custom-usage-2.two,
+#custom-usage-3.two {
+    border-bottom: 2px solid transparent;
+    padding-bottom: 5px;
+    background-position: 0 96%;
+    background-origin: padding-box;
+    background-clip: padding-box;
+}
+
+/* Its colour and width, in 2% steps. */
+.two.wlow0 { border-image: linear-gradient(to right, #a6e3a1 0%, alpha(#ffffff, 0.12) 0%) 2; }
+.two.wlow2 { border-image: linear-gradient(to right, #a6e3a1 2%, alpha(#ffffff, 0.12) 2%) 2; }
+.two.wlow4 { border-image: linear-gradient(to right, #a6e3a1 4%, alpha(#ffffff, 0.12) 4%) 2; }
+.two.wlow6 { border-image: linear-gradient(to right, #a6e3a1 6%, alpha(#ffffff, 0.12) 6%) 2; }
+.two.wlow8 { border-image: linear-gradient(to right, #a6e3a1 8%, alpha(#ffffff, 0.12) 8%) 2; }
+.two.wlow10 { border-image: linear-gradient(to right, #a6e3a1 10%, alpha(#ffffff, 0.12) 10%) 2; }
+.two.wlow12 { border-image: linear-gradient(to right, #a6e3a1 12%, alpha(#ffffff, 0.12) 12%) 2; }
+.two.wlow14 { border-image: linear-gradient(to right, #a6e3a1 14%, alpha(#ffffff, 0.12) 14%) 2; }
+.two.wlow16 { border-image: linear-gradient(to right, #a6e3a1 16%, alpha(#ffffff, 0.12) 16%) 2; }
+.two.wlow18 { border-image: linear-gradient(to right, #a6e3a1 18%, alpha(#ffffff, 0.12) 18%) 2; }
+.two.wlow20 { border-image: linear-gradient(to right, #a6e3a1 20%, alpha(#ffffff, 0.12) 20%) 2; }
+.two.wlow22 { border-image: linear-gradient(to right, #a6e3a1 22%, alpha(#ffffff, 0.12) 22%) 2; }
+.two.wlow24 { border-image: linear-gradient(to right, #a6e3a1 24%, alpha(#ffffff, 0.12) 24%) 2; }
+.two.wlow26 { border-image: linear-gradient(to right, #a6e3a1 26%, alpha(#ffffff, 0.12) 26%) 2; }
+.two.wlow28 { border-image: linear-gradient(to right, #a6e3a1 28%, alpha(#ffffff, 0.12) 28%) 2; }
+.two.wlow30 { border-image: linear-gradient(to right, #a6e3a1 30%, alpha(#ffffff, 0.12) 30%) 2; }
+.two.wlow32 { border-image: linear-gradient(to right, #a6e3a1 32%, alpha(#ffffff, 0.12) 32%) 2; }
+.two.wlow34 { border-image: linear-gradient(to right, #a6e3a1 34%, alpha(#ffffff, 0.12) 34%) 2; }
+.two.wlow36 { border-image: linear-gradient(to right, #a6e3a1 36%, alpha(#ffffff, 0.12) 36%) 2; }
+.two.wlow38 { border-image: linear-gradient(to right, #a6e3a1 38%, alpha(#ffffff, 0.12) 38%) 2; }
+.two.wlow40 { border-image: linear-gradient(to right, #a6e3a1 40%, alpha(#ffffff, 0.12) 40%) 2; }
+.two.wlow42 { border-image: linear-gradient(to right, #a6e3a1 42%, alpha(#ffffff, 0.12) 42%) 2; }
+.two.wlow44 { border-image: linear-gradient(to right, #a6e3a1 44%, alpha(#ffffff, 0.12) 44%) 2; }
+.two.wlow46 { border-image: linear-gradient(to right, #a6e3a1 46%, alpha(#ffffff, 0.12) 46%) 2; }
+.two.wlow48 { border-image: linear-gradient(to right, #a6e3a1 48%, alpha(#ffffff, 0.12) 48%) 2; }
+.two.wlow50 { border-image: linear-gradient(to right, #a6e3a1 50%, alpha(#ffffff, 0.12) 50%) 2; }
+.two.wlow52 { border-image: linear-gradient(to right, #a6e3a1 52%, alpha(#ffffff, 0.12) 52%) 2; }
+.two.wlow54 { border-image: linear-gradient(to right, #a6e3a1 54%, alpha(#ffffff, 0.12) 54%) 2; }
+.two.wlow56 { border-image: linear-gradient(to right, #a6e3a1 56%, alpha(#ffffff, 0.12) 56%) 2; }
+.two.wlow58 { border-image: linear-gradient(to right, #a6e3a1 58%, alpha(#ffffff, 0.12) 58%) 2; }
+.two.wlow60 { border-image: linear-gradient(to right, #a6e3a1 60%, alpha(#ffffff, 0.12) 60%) 2; }
+.two.wlow62 { border-image: linear-gradient(to right, #a6e3a1 62%, alpha(#ffffff, 0.12) 62%) 2; }
+.two.wlow64 { border-image: linear-gradient(to right, #a6e3a1 64%, alpha(#ffffff, 0.12) 64%) 2; }
+.two.wlow66 { border-image: linear-gradient(to right, #a6e3a1 66%, alpha(#ffffff, 0.12) 66%) 2; }
+.two.wlow68 { border-image: linear-gradient(to right, #a6e3a1 68%, alpha(#ffffff, 0.12) 68%) 2; }
+.two.wlow70 { border-image: linear-gradient(to right, #a6e3a1 70%, alpha(#ffffff, 0.12) 70%) 2; }
+.two.wlow72 { border-image: linear-gradient(to right, #a6e3a1 72%, alpha(#ffffff, 0.12) 72%) 2; }
+.two.wlow74 { border-image: linear-gradient(to right, #a6e3a1 74%, alpha(#ffffff, 0.12) 74%) 2; }
+.two.wlow76 { border-image: linear-gradient(to right, #a6e3a1 76%, alpha(#ffffff, 0.12) 76%) 2; }
+.two.wlow78 { border-image: linear-gradient(to right, #a6e3a1 78%, alpha(#ffffff, 0.12) 78%) 2; }
+.two.wlow80 { border-image: linear-gradient(to right, #a6e3a1 80%, alpha(#ffffff, 0.12) 80%) 2; }
+.two.wlow82 { border-image: linear-gradient(to right, #a6e3a1 82%, alpha(#ffffff, 0.12) 82%) 2; }
+.two.wlow84 { border-image: linear-gradient(to right, #a6e3a1 84%, alpha(#ffffff, 0.12) 84%) 2; }
+.two.wlow86 { border-image: linear-gradient(to right, #a6e3a1 86%, alpha(#ffffff, 0.12) 86%) 2; }
+.two.wlow88 { border-image: linear-gradient(to right, #a6e3a1 88%, alpha(#ffffff, 0.12) 88%) 2; }
+.two.wlow90 { border-image: linear-gradient(to right, #a6e3a1 90%, alpha(#ffffff, 0.12) 90%) 2; }
+.two.wlow92 { border-image: linear-gradient(to right, #a6e3a1 92%, alpha(#ffffff, 0.12) 92%) 2; }
+.two.wlow94 { border-image: linear-gradient(to right, #a6e3a1 94%, alpha(#ffffff, 0.12) 94%) 2; }
+.two.wlow96 { border-image: linear-gradient(to right, #a6e3a1 96%, alpha(#ffffff, 0.12) 96%) 2; }
+.two.wlow98 { border-image: linear-gradient(to right, #a6e3a1 98%, alpha(#ffffff, 0.12) 98%) 2; }
+.two.wlow100 { border-image: linear-gradient(to right, #a6e3a1 100%, alpha(#ffffff, 0.12) 100%) 2; }
+.two.wmed0 { border-image: linear-gradient(to right, #f9e2af 0%, alpha(#ffffff, 0.12) 0%) 2; }
+.two.wmed2 { border-image: linear-gradient(to right, #f9e2af 2%, alpha(#ffffff, 0.12) 2%) 2; }
+.two.wmed4 { border-image: linear-gradient(to right, #f9e2af 4%, alpha(#ffffff, 0.12) 4%) 2; }
+.two.wmed6 { border-image: linear-gradient(to right, #f9e2af 6%, alpha(#ffffff, 0.12) 6%) 2; }
+.two.wmed8 { border-image: linear-gradient(to right, #f9e2af 8%, alpha(#ffffff, 0.12) 8%) 2; }
+.two.wmed10 { border-image: linear-gradient(to right, #f9e2af 10%, alpha(#ffffff, 0.12) 10%) 2; }
+.two.wmed12 { border-image: linear-gradient(to right, #f9e2af 12%, alpha(#ffffff, 0.12) 12%) 2; }
+.two.wmed14 { border-image: linear-gradient(to right, #f9e2af 14%, alpha(#ffffff, 0.12) 14%) 2; }
+.two.wmed16 { border-image: linear-gradient(to right, #f9e2af 16%, alpha(#ffffff, 0.12) 16%) 2; }
+.two.wmed18 { border-image: linear-gradient(to right, #f9e2af 18%, alpha(#ffffff, 0.12) 18%) 2; }
+.two.wmed20 { border-image: linear-gradient(to right, #f9e2af 20%, alpha(#ffffff, 0.12) 20%) 2; }
+.two.wmed22 { border-image: linear-gradient(to right, #f9e2af 22%, alpha(#ffffff, 0.12) 22%) 2; }
+.two.wmed24 { border-image: linear-gradient(to right, #f9e2af 24%, alpha(#ffffff, 0.12) 24%) 2; }
+.two.wmed26 { border-image: linear-gradient(to right, #f9e2af 26%, alpha(#ffffff, 0.12) 26%) 2; }
+.two.wmed28 { border-image: linear-gradient(to right, #f9e2af 28%, alpha(#ffffff, 0.12) 28%) 2; }
+.two.wmed30 { border-image: linear-gradient(to right, #f9e2af 30%, alpha(#ffffff, 0.12) 30%) 2; }
+.two.wmed32 { border-image: linear-gradient(to right, #f9e2af 32%, alpha(#ffffff, 0.12) 32%) 2; }
+.two.wmed34 { border-image: linear-gradient(to right, #f9e2af 34%, alpha(#ffffff, 0.12) 34%) 2; }
+.two.wmed36 { border-image: linear-gradient(to right, #f9e2af 36%, alpha(#ffffff, 0.12) 36%) 2; }
+.two.wmed38 { border-image: linear-gradient(to right, #f9e2af 38%, alpha(#ffffff, 0.12) 38%) 2; }
+.two.wmed40 { border-image: linear-gradient(to right, #f9e2af 40%, alpha(#ffffff, 0.12) 40%) 2; }
+.two.wmed42 { border-image: linear-gradient(to right, #f9e2af 42%, alpha(#ffffff, 0.12) 42%) 2; }
+.two.wmed44 { border-image: linear-gradient(to right, #f9e2af 44%, alpha(#ffffff, 0.12) 44%) 2; }
+.two.wmed46 { border-image: linear-gradient(to right, #f9e2af 46%, alpha(#ffffff, 0.12) 46%) 2; }
+.two.wmed48 { border-image: linear-gradient(to right, #f9e2af 48%, alpha(#ffffff, 0.12) 48%) 2; }
+.two.wmed50 { border-image: linear-gradient(to right, #f9e2af 50%, alpha(#ffffff, 0.12) 50%) 2; }
+.two.wmed52 { border-image: linear-gradient(to right, #f9e2af 52%, alpha(#ffffff, 0.12) 52%) 2; }
+.two.wmed54 { border-image: linear-gradient(to right, #f9e2af 54%, alpha(#ffffff, 0.12) 54%) 2; }
+.two.wmed56 { border-image: linear-gradient(to right, #f9e2af 56%, alpha(#ffffff, 0.12) 56%) 2; }
+.two.wmed58 { border-image: linear-gradient(to right, #f9e2af 58%, alpha(#ffffff, 0.12) 58%) 2; }
+.two.wmed60 { border-image: linear-gradient(to right, #f9e2af 60%, alpha(#ffffff, 0.12) 60%) 2; }
+.two.wmed62 { border-image: linear-gradient(to right, #f9e2af 62%, alpha(#ffffff, 0.12) 62%) 2; }
+.two.wmed64 { border-image: linear-gradient(to right, #f9e2af 64%, alpha(#ffffff, 0.12) 64%) 2; }
+.two.wmed66 { border-image: linear-gradient(to right, #f9e2af 66%, alpha(#ffffff, 0.12) 66%) 2; }
+.two.wmed68 { border-image: linear-gradient(to right, #f9e2af 68%, alpha(#ffffff, 0.12) 68%) 2; }
+.two.wmed70 { border-image: linear-gradient(to right, #f9e2af 70%, alpha(#ffffff, 0.12) 70%) 2; }
+.two.wmed72 { border-image: linear-gradient(to right, #f9e2af 72%, alpha(#ffffff, 0.12) 72%) 2; }
+.two.wmed74 { border-image: linear-gradient(to right, #f9e2af 74%, alpha(#ffffff, 0.12) 74%) 2; }
+.two.wmed76 { border-image: linear-gradient(to right, #f9e2af 76%, alpha(#ffffff, 0.12) 76%) 2; }
+.two.wmed78 { border-image: linear-gradient(to right, #f9e2af 78%, alpha(#ffffff, 0.12) 78%) 2; }
+.two.wmed80 { border-image: linear-gradient(to right, #f9e2af 80%, alpha(#ffffff, 0.12) 80%) 2; }
+.two.wmed82 { border-image: linear-gradient(to right, #f9e2af 82%, alpha(#ffffff, 0.12) 82%) 2; }
+.two.wmed84 { border-image: linear-gradient(to right, #f9e2af 84%, alpha(#ffffff, 0.12) 84%) 2; }
+.two.wmed86 { border-image: linear-gradient(to right, #f9e2af 86%, alpha(#ffffff, 0.12) 86%) 2; }
+.two.wmed88 { border-image: linear-gradient(to right, #f9e2af 88%, alpha(#ffffff, 0.12) 88%) 2; }
+.two.wmed90 { border-image: linear-gradient(to right, #f9e2af 90%, alpha(#ffffff, 0.12) 90%) 2; }
+.two.wmed92 { border-image: linear-gradient(to right, #f9e2af 92%, alpha(#ffffff, 0.12) 92%) 2; }
+.two.wmed94 { border-image: linear-gradient(to right, #f9e2af 94%, alpha(#ffffff, 0.12) 94%) 2; }
+.two.wmed96 { border-image: linear-gradient(to right, #f9e2af 96%, alpha(#ffffff, 0.12) 96%) 2; }
+.two.wmed98 { border-image: linear-gradient(to right, #f9e2af 98%, alpha(#ffffff, 0.12) 98%) 2; }
+.two.wmed100 { border-image: linear-gradient(to right, #f9e2af 100%, alpha(#ffffff, 0.12) 100%) 2; }
+.two.whigh0 { border-image: linear-gradient(to right, #f38ba8 0%, alpha(#ffffff, 0.12) 0%) 2; }
+.two.whigh2 { border-image: linear-gradient(to right, #f38ba8 2%, alpha(#ffffff, 0.12) 2%) 2; }
+.two.whigh4 { border-image: linear-gradient(to right, #f38ba8 4%, alpha(#ffffff, 0.12) 4%) 2; }
+.two.whigh6 { border-image: linear-gradient(to right, #f38ba8 6%, alpha(#ffffff, 0.12) 6%) 2; }
+.two.whigh8 { border-image: linear-gradient(to right, #f38ba8 8%, alpha(#ffffff, 0.12) 8%) 2; }
+.two.whigh10 { border-image: linear-gradient(to right, #f38ba8 10%, alpha(#ffffff, 0.12) 10%) 2; }
+.two.whigh12 { border-image: linear-gradient(to right, #f38ba8 12%, alpha(#ffffff, 0.12) 12%) 2; }
+.two.whigh14 { border-image: linear-gradient(to right, #f38ba8 14%, alpha(#ffffff, 0.12) 14%) 2; }
+.two.whigh16 { border-image: linear-gradient(to right, #f38ba8 16%, alpha(#ffffff, 0.12) 16%) 2; }
+.two.whigh18 { border-image: linear-gradient(to right, #f38ba8 18%, alpha(#ffffff, 0.12) 18%) 2; }
+.two.whigh20 { border-image: linear-gradient(to right, #f38ba8 20%, alpha(#ffffff, 0.12) 20%) 2; }
+.two.whigh22 { border-image: linear-gradient(to right, #f38ba8 22%, alpha(#ffffff, 0.12) 22%) 2; }
+.two.whigh24 { border-image: linear-gradient(to right, #f38ba8 24%, alpha(#ffffff, 0.12) 24%) 2; }
+.two.whigh26 { border-image: linear-gradient(to right, #f38ba8 26%, alpha(#ffffff, 0.12) 26%) 2; }
+.two.whigh28 { border-image: linear-gradient(to right, #f38ba8 28%, alpha(#ffffff, 0.12) 28%) 2; }
+.two.whigh30 { border-image: linear-gradient(to right, #f38ba8 30%, alpha(#ffffff, 0.12) 30%) 2; }
+.two.whigh32 { border-image: linear-gradient(to right, #f38ba8 32%, alpha(#ffffff, 0.12) 32%) 2; }
+.two.whigh34 { border-image: linear-gradient(to right, #f38ba8 34%, alpha(#ffffff, 0.12) 34%) 2; }
+.two.whigh36 { border-image: linear-gradient(to right, #f38ba8 36%, alpha(#ffffff, 0.12) 36%) 2; }
+.two.whigh38 { border-image: linear-gradient(to right, #f38ba8 38%, alpha(#ffffff, 0.12) 38%) 2; }
+.two.whigh40 { border-image: linear-gradient(to right, #f38ba8 40%, alpha(#ffffff, 0.12) 40%) 2; }
+.two.whigh42 { border-image: linear-gradient(to right, #f38ba8 42%, alpha(#ffffff, 0.12) 42%) 2; }
+.two.whigh44 { border-image: linear-gradient(to right, #f38ba8 44%, alpha(#ffffff, 0.12) 44%) 2; }
+.two.whigh46 { border-image: linear-gradient(to right, #f38ba8 46%, alpha(#ffffff, 0.12) 46%) 2; }
+.two.whigh48 { border-image: linear-gradient(to right, #f38ba8 48%, alpha(#ffffff, 0.12) 48%) 2; }
+.two.whigh50 { border-image: linear-gradient(to right, #f38ba8 50%, alpha(#ffffff, 0.12) 50%) 2; }
+.two.whigh52 { border-image: linear-gradient(to right, #f38ba8 52%, alpha(#ffffff, 0.12) 52%) 2; }
+.two.whigh54 { border-image: linear-gradient(to right, #f38ba8 54%, alpha(#ffffff, 0.12) 54%) 2; }
+.two.whigh56 { border-image: linear-gradient(to right, #f38ba8 56%, alpha(#ffffff, 0.12) 56%) 2; }
+.two.whigh58 { border-image: linear-gradient(to right, #f38ba8 58%, alpha(#ffffff, 0.12) 58%) 2; }
+.two.whigh60 { border-image: linear-gradient(to right, #f38ba8 60%, alpha(#ffffff, 0.12) 60%) 2; }
+.two.whigh62 { border-image: linear-gradient(to right, #f38ba8 62%, alpha(#ffffff, 0.12) 62%) 2; }
+.two.whigh64 { border-image: linear-gradient(to right, #f38ba8 64%, alpha(#ffffff, 0.12) 64%) 2; }
+.two.whigh66 { border-image: linear-gradient(to right, #f38ba8 66%, alpha(#ffffff, 0.12) 66%) 2; }
+.two.whigh68 { border-image: linear-gradient(to right, #f38ba8 68%, alpha(#ffffff, 0.12) 68%) 2; }
+.two.whigh70 { border-image: linear-gradient(to right, #f38ba8 70%, alpha(#ffffff, 0.12) 70%) 2; }
+.two.whigh72 { border-image: linear-gradient(to right, #f38ba8 72%, alpha(#ffffff, 0.12) 72%) 2; }
+.two.whigh74 { border-image: linear-gradient(to right, #f38ba8 74%, alpha(#ffffff, 0.12) 74%) 2; }
+.two.whigh76 { border-image: linear-gradient(to right, #f38ba8 76%, alpha(#ffffff, 0.12) 76%) 2; }
+.two.whigh78 { border-image: linear-gradient(to right, #f38ba8 78%, alpha(#ffffff, 0.12) 78%) 2; }
+.two.whigh80 { border-image: linear-gradient(to right, #f38ba8 80%, alpha(#ffffff, 0.12) 80%) 2; }
+.two.whigh82 { border-image: linear-gradient(to right, #f38ba8 82%, alpha(#ffffff, 0.12) 82%) 2; }
+.two.whigh84 { border-image: linear-gradient(to right, #f38ba8 84%, alpha(#ffffff, 0.12) 84%) 2; }
+.two.whigh86 { border-image: linear-gradient(to right, #f38ba8 86%, alpha(#ffffff, 0.12) 86%) 2; }
+.two.whigh88 { border-image: linear-gradient(to right, #f38ba8 88%, alpha(#ffffff, 0.12) 88%) 2; }
+.two.whigh90 { border-image: linear-gradient(to right, #f38ba8 90%, alpha(#ffffff, 0.12) 90%) 2; }
+.two.whigh92 { border-image: linear-gradient(to right, #f38ba8 92%, alpha(#ffffff, 0.12) 92%) 2; }
+.two.whigh94 { border-image: linear-gradient(to right, #f38ba8 94%, alpha(#ffffff, 0.12) 94%) 2; }
+.two.whigh96 { border-image: linear-gradient(to right, #f38ba8 96%, alpha(#ffffff, 0.12) 96%) 2; }
+.two.whigh98 { border-image: linear-gradient(to right, #f38ba8 98%, alpha(#ffffff, 0.12) 98%) 2; }
+.two.whigh100 { border-image: linear-gradient(to right, #f38ba8 100%, alpha(#ffffff, 0.12) 100%) 2; }
