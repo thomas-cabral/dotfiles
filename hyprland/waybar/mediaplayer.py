@@ -31,8 +31,8 @@ MAX_ART_BYTES = 10 * 1024 * 1024
 ART_ATTEMPTS = 3
 
 # Long lines scroll inside a fixed window, so the rest of the bar never moves.
-# TEXT_WIDTH must stay below the min-width of #custom-media.long in media.css.
-TEXT_WIDTH = 200
+# TEXT_WIDTH must stay below the min-width of #custom-media in media.css.
+TEXT_WIDTH = 152
 TITLE_SIZE, ARTIST_SIZE = 10500, 8500
 SCROLL_GAP = '   •   '
 SCROLL_MS = 200
@@ -91,6 +91,16 @@ def write_state(name, data):
     tmp.replace(STATE / name)
 
 
+def rounded_png(image):
+    """PNG bytes of a 160x160 image with rounded corners."""
+    mask = Image.new('L', (640, 640), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 639, 639), 120, fill=255)
+    image.putalpha(mask.resize((160, 160)))
+    out = io.BytesIO()
+    image.save(out, 'PNG')
+    return out.getvalue()
+
+
 def load_cover(url):
     """Return (png bytes, hue class) for an art URL."""
     parsed = urlparse(url)
@@ -115,12 +125,10 @@ def load_cover(url):
         key=lambda hsv: hsv[1] * hsv[2])
     accent = f'hue{round(hue * 12) % 12}' if sat * val > 0.15 else 'neutral'
 
-    mask = Image.new('L', (640, 640), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 639, 639), 120, fill=255)
-    image.putalpha(mask.resize((160, 160)))
-    out = io.BytesIO()
-    image.save(out, 'PNG')
-    return out.getvalue(), accent
+    return rounded_png(image), accent
+
+
+BLANK_COVER = rounded_png(Image.new('RGB', (160, 160), '#1f2937'))
 
 
 class Feeder:
@@ -214,8 +222,6 @@ class Feeder:
                           Line(artist, ARTIST_SIZE, Pango.Weight.NORMAL))
             self.step = -SCROLL_REST
         overflowing = any(line.long for line in self.lines)
-        if overflowing:
-            classes.append('long')
 
         self.publish(status, self.current)
         self.output = {'tooltip': '\n'.join(tooltip), 'class': classes}
@@ -265,7 +271,7 @@ class Feeder:
         if url != self.art_url:
             self.art_url, self.art_attempts = url, 0
             self.accent = 'neutral'
-            (STATE / 'cover.png').unlink(missing_ok=True)
+            write_state('cover.png', BLANK_COVER)  # keeps the widget's width
             self.refresh_waybar()
         elif self.art_attempts == 0 or self.art_attempts >= ART_ATTEMPTS:
             return
