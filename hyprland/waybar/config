@@ -191,6 +191,7 @@
     "exec": "~/.config/waybar/mediaplayer.py --player chromium",
     "format": "{}  ",
     "return-type": "json",
+    "escape": true,
     "on-click": "playerctl -p chromium play-pause",
     "on-scroll-up": "playerctl -p chromium next",
     "on-scroll-down": "playerctl -p chromium previous"
